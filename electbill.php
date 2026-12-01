@@ -60,8 +60,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $units = (int)($_POST['units'] ?? 0);
 
     echo "<h3>Electricity Bill Details</h3>";
+    if(!preg_match("/^[a-zA-Z]+$/",$name)){
+     echo "Enter a valid name<br>";
+    }
+    else{
+    echo "Name =".htmlspecialchars($name). "<br>";
+    }
 
-    echo "Name: " . htmlspecialchars($name);
+    
 
     echo "<br>Units Consumed: " . $units;
 
